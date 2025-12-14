@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AutoPro – Vente de voitures</title>
+
+<!-- ICON DU SITE -->
+<link rel="icon" type="image/png"
+href="https://cdn-icons-png.flaticon.com/512/741/741407.png">
+
+<!-- SEO -->
+<meta name="description" content="AutoPro - Vente de voitures neuves et occasions">
+<meta name="author" content="Med Hedi Amine Jendoubi">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#111;color:#eee}
+
+/* HEADER */
+header{
+  background:#000;
+  color:#fff;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h1{font-size:26px}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:16px
+}
+nav a:hover{color:#00aaff}
+
+/* BANNER */
+.banner{
+  background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80")
+  center/cover no-repeat;
+  height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:40px;
+  font-weight:bold;
+  text-shadow:0 0 10px black;
+}
+
+/* MAIN */
+main{padding:40px}
+
+/* FILTER */
+.filter{
+  display:flex;
+  gap:15px;
+  margin-bottom:30px;
+}
+.filter select{
+  padding:10px;
+  border-radius:5px;
+  border:none;
+}
+
+/* CARS */
+.cars{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.card{
+  background:#1a1a1a;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+}
+.card:hover{transform:scale(1.03)}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.card-content{
+  padding:15px;
+}
+.card-content h3{margin-bottom:8px}
+.card-content p{font-size:14px}
+.price{
+  color:#00aaff;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+/* CONTACT */
+.contact{
+  margin-top:60px;
+  background:#000;
+  padding:40px;
+  border-radius:12px;
+}
+.contact h2{margin-bottom:20px}
+.contact input,.contact textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:5px;
+  border:none;
+}
+.contact button{
+  padding:12px 25px;
+  background:#00aaff;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+.contact button:hover{background:#0088cc}
+
+/* FOOTER */
+footer{
+  margin-top:50px;
+  background:#000;
+  text-align:center;
+  padding:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚗 AutoPro</h1>
+  <nav>
+    <a href="#cars">Voitures</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="banner">
+  Trouvez votre voiture idéale
+</div>
+
+<main>
+
+<div class="filter">
+  <select id="brandFilter">
+    <option value="all">Toutes les marques</option>
+    <option value="Toyota">Toyota</option>
+    <option value="BMW">BMW</option>
+    <option value="Mercedes">Mercedes</option>
+  </select>
+
+  <select id="priceFilter">
+    <option value="all">Tous les prix</option>
+    <option value="0-10000">0 – 10 000€</option>
+    <option value="10001-30000">10 001 – 30 000€</option>
+    <option value="30001-60000">30 001 – 60 000€</option>
+  </select>
+</div>
+
+<section class="cars" id="cars">
+
+  <div class="card" data-brand="Toyota" data-price="15000">
+    <img src="https://images.unsplash.com/photo-1571607389838-8e5b22323d32?auto=format&fit=crop&w=800&q=80">
+    <div class="card-content">
+      <h3>Toyota Corolla</h3>
+      <p>Année : 2020</p>
+      <p>Kilométrage : 30 000 km</p>
+      <div class="price">15 000€</div>
+    </div>
+  </div>
+
+  <div class="card" data-brand="BMW" data-price="35000">
+    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80">
+    <div class="card-content">
+      <h3>BMW Série 3</h3>
+      <p>Année : 2019</p>
+      <p>Kilométrage : 25 000 km</p>
+      <div class="price">35 000€</div>
+    </div>
+  </div>
+
+  <div class="card" data-brand="Mercedes" data-price="50000">
+    <img src="https://images.unsplash.com/photo-1571607389736-1b126f924e6b?auto=format&fit=crop&w=800&q=80">
+    <div class="card-content">
+      <h3>Mercedes Classe C</h3>
+      <p>Année : 2021</p>
+      <p>Kilométrage : 10 000 km</p>
+      <div class="price">50 000€</div>
+    </div>
+  </div>
+
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contactez-nous</h2>
+  <input type="text" placeholder="Nom">
+  <input type="email" placeholder="Email">
+  <textarea placeholder="Votre message"></textarea>
+  <button>Envoyer</button>
+</section>
+
+</main>
+
+<footer>
+  Créé par Med Hedi Amine Jendoubi © 2025 – AutoPro
+</footer>
+
+<script>
+const brandFilter=document.getElementById("brandFilter");
+const priceFilter=document.getElementById("priceFilter");
+const cards=document.querySelectorAll(".card");
+
+function filterCars(){
+  const b=brandFilter.value;
+  const p=priceFilter.value;
+
+  cards.forEach(c=>{
+    const cb=c.dataset.brand;
+    const cp=parseInt(c.dataset.price);
+    let ok=true;
+
+    if(b!=="all" && cb!==b) ok=false;
+    if(p!=="all"){
+      const [min,max]=p.split("-").map(Number);
+      if(cp<min || cp>max) ok=false;
+    }
+    c.style.display=ok?"block":"none";
+  });
+}
+brandFilter.onchange=filterCars;
+priceFilter.onchange=filterCars;
+</script>
+
+</body>
+</html>
